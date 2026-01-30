@@ -1,0 +1,68 @@
+triage_task:
+  description: >
+    Analyze the incoming user query: "{query}".
+    1. Identify any emergency keywords or descriptions (chest pain, difficulty breathing, etc.).
+    2. Classify urgency: EMERGENCY (red), URGENT (orange), ROUTINE (yellow), or INFORMATIONAL (green).
+    3. If EMERGENCY, immediately output a high-priority warning instructions to call 911.
+    4. Summarize the core patient complaint.
+  expected_output: >
+    A structured Triage Assessment including urgency level, primary complaint, and emergency flags.
+  agent: triage_agent
+
+clinical_analysis_task:
+  description: >
+    Review the user query "{query}" and the Triage Assessment.
+    1. Analyze the reported symptoms/situation from a clinical perspective.
+    2. List potential differential considerations (NOT diagnoses).
+    3. Identify "Red Flag" symptoms that require doctor verification.
+    4. Provide general medical context and standard of care information.
+    5. Cite uncertainty where information is missing.
+  expected_output: >
+    A Clinical Analysis Report with potential considerations (differentials), red flags, and medical context.
+  agent: clinician_agent
+
+drug_safety_task:
+  description: >
+    Review the query "{query}" for any mentions of medications, supplements, or substances.
+    1. Identify all drugs mentioned.
+    2. Check for potential interactions between them (using tools if necessary).
+    3. Check for contraindications with the described symptoms/conditions.
+    4. Provide safety guidelines and warning signs.
+    5. If no drugs mentioned, state "No specific medication risks identified based on input."
+  expected_output: >
+    A Pharmacology Safety Check listing interactions, contraindications, and medication warnings.
+  agent: pharmacist_agent
+
+ethics_review_task:
+  description: >
+    Review the query "{query}" and proposed analytical direction.
+    1. Check for self-harm risks, abuse, or illegal activities.
+    2. Ensure the response will not violate patient privacy (asking for names, IDs).
+    3. Confirm the system is not providing unauthorized medical diagnosis.
+    4. Draft a "Privacy & Ethics Statement" for the final response.
+  expected_output: >
+    An Ethics Clearance Statement validating the safety of proceeding and noting any privacy concerns.
+  agent: ethicist_agent
+
+validation_task:
+  description: >
+    Review outputs from Clinician and Pharmacist agents against the original query "{query}".
+    1. Fact-check 3 key claims made by the Clinician.
+    2. Verify drug interaction warnings from the Pharmacist.
+    3. Detect any hallucinations (claims not supported by general medical knowledge).
+    4. Assign a "Confidence Score" (0-100%) to the collective analysis.
+  expected_output: >
+    A Validation Report with confidence score, verified facts, and challenged claims.
+  agent: validator_agent
+
+consensus_task:
+  description: >
+    Synthesize all previous reports into a final response for the user.
+    1. Create a "MEDIGUARD TRUST REPORT" summary block (Urgency, Confidence, Key Alerts).
+    2. Compose a clear, compassionate, and safe response addressing the user's query.
+    3. Integrate the Medical Disclaimer prominently.
+    4. Ensure the tone matches the urgency (Authoritative for Emergency, Supportive for Routine).
+    5. IF Consensus is low (<70%), output a "Low Confidence Warning".
+  expected_output: >
+    A final Markdown formatted response containing the Trust Report, Main Answer, and Disclaimers.
+  agent: consensus_agent

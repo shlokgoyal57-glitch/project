@@ -1,0 +1,34 @@
+[
+    {
+        "drugs": [
+            "aspirin",
+            "warfarin"
+        ],
+        "interaction": "Significant",
+        "description": "Increases bleeding risk."
+    },
+    {
+        "drugs": [
+            "lisinopril",
+            "potassium"
+        ],
+        "interaction": "Significant",
+        "description": "Risk of hyperkalemia (high blood potassium)."
+    },
+    {
+        "drugs": [
+            "digoxin",
+            "verapamil"
+        ],
+        "interaction": "Moderate",
+        "description": "May increase digoxin levels."
+    },
+    {
+        "drugs": [
+            "sildenafil",
+            "nitroglycerin"
+        ],
+        "interaction": "Severe",
+        "description": "Risk of severe hypotension (low blood pressure)."
+    }
+]

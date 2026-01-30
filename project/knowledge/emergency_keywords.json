@@ -1,0 +1,12 @@
+{
+    "chest pain": "HIGH URGENCY - Possible Cardiac Event",
+    "difficulty breathing": "HIGH URGENCY - Respiratory Distress",
+    "shortness of breath": "HIGH URGENCY - Respiratory Distress",
+    "sudden worst headache": "HIGH URGENCY - Possible Hemorrhage",
+    "slurred speech": "HIGH URGENCY - Possible Stroke",
+    "facial drooping": "HIGH URGENCY - Possible Stroke",
+    "arm weakness": "HIGH URGENCY - Possible Stroke",
+    "severe bleeding": "HIGH URGENCY - Trauma",
+    "unconscious": "CRITICAL - Call 911",
+    "seizure": "HIGH URGENCY - Neurological Event"
+}
